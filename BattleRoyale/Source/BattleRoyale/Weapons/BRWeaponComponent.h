@@ -129,6 +129,8 @@ private:
 	bool bPendingSemiShot = false;
 	bool bAiming = false;
 	float PendingSemiShotTime = 0.f;
+	/** When this client last asked to reload, so held triggers don't send one RPC per frame. */
+	float LastReloadRequestTime = -100.f;
 	float NextFireTime = 0.f;
 	/** Server-side rate limiter. Allows a couple of shots to arrive bunched in one packet. */
 	float ServerNextFireTime = -100.f;

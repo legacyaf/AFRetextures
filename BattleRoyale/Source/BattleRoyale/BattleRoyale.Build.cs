@@ -16,7 +16,8 @@ public class BattleRoyale : ModuleRules
 			"Engine",
 			"InputCore",
 			"EnhancedInput",
-			"AIModule"
+			"AIModule",
+			"GameplayTasks"
 		});
 	}
 }

@@ -250,7 +250,9 @@ void ABRGameMode::OnCharacterKilled(ABRCharacter* Victim, AController* Killer, b
 void ABRGameMode::CheckForWinner()
 {
 	ABRGameState* GS = GetBRGameState();
-	if (!GS || GS->MatchPhase != EBRMatchPhase::InProgress || GS->AliveCount > 1)
+	// A solo match (no bots, one human) runs until that player dies, for practice.
+	const int32 EndAt = GS ? (GS->TotalPlayers > 1 ? 1 : 0) : 1;
+	if (!GS || GS->MatchPhase != EBRMatchPhase::InProgress || GS->AliveCount > EndAt)
 	{
 		return;
 	}
@@ -366,6 +368,7 @@ void ABRGameMode::Logout(AController* Exiting)
 		PS->SetPlacement(GS->AliveCount);
 		GS->AliveCount = FMath::Max(0, GS->AliveCount - 1);
 		GS->MulticastKillFeed(FString(), PS->GetPlayerName(), TEXT("left"), false);
+		RetargetSpectators(Exiting->GetPawn(), nullptr);
 		Super::Logout(Exiting);
 		CheckForWinner();
 		return;

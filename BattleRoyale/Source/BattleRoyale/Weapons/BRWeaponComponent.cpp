@@ -123,6 +123,12 @@ void UBRWeaponComponent::RequestReload()
 	{
 		return;
 	}
+	const float Now = GetWorld()->GetTimeSeconds();
+	if (Now - LastReloadRequestTime < 0.5f)
+	{
+		return;
+	}
+	LastReloadRequestTime = Now;
 	ServerReload();
 }
 

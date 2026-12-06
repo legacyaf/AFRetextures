@@ -59,6 +59,8 @@ ABRCharacter::ABRCharacter(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer.SetDefaultSubobjectClass<UBRCharacterMovement>(ACharacter::CharacterMovementComponentName))
 {
 	PrimaryActorTick.bCanEverTick = true;
+	// Visible (and snipeable) across the whole map, not just the engine default 150 m.
+	NetCullDistanceSquared = FMath::Square(60000.f);
 
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeFinder(BRAssets::CubePath);
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> SphereFinder(BRAssets::SpherePath);
@@ -667,6 +669,16 @@ float ABRCharacter::TakeDamage(float DamageAmount, FDamageEvent const& DamageEve
 	}
 
 	return Dealt;
+}
+
+void ABRCharacter::FellOutOfWorld(const UDamageType& DamageType)
+{
+	// Count it as an elimination so the alive count stays right, then let the engine clean up.
+	if (HasAuthority() && !bIsDead)
+	{
+		Die(nullptr, false, TEXT("Fell"));
+	}
+	Super::FellOutOfWorld(DamageType);
 }
 
 void ABRCharacter::Die(AController* Killer, bool bHeadshot, const FString& WeaponLabel)

@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/NetSerialization.h"
 #include "Game/BRTypes.h"
 #include "BRCharacter.generated.h"
@@ -41,6 +42,7 @@ public:
 	virtual void OnEndCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust) override;
 	virtual void OnRep_PlayerState() override;
 	virtual void PossessedBy(AController* NewController) override;
+	virtual void FellOutOfWorld(const class UDamageType& DamageType) override;
 
 	// --- Accessors -------------------------------------------------------------------------------
 

@@ -184,7 +184,8 @@ void ABRArenaGenerator::Build()
 
 	// Border walls.
 	{
-		const float H = 3000.f;
+		// Taller than the drop height so nobody can glide off the map.
+		const float H = 20000.f;
 		const float T = 200.f;
 		const float Len = HalfExtent * 2.f + T * 2.f;
 		AddBox(BorderT, FVector(HalfExtent + T * 0.5f, 0.f, H * 0.5f), FVector(T, Len, H));

@@ -42,6 +42,15 @@ void ABRAIController::OnUnPossess()
 	PickupGoal = nullptr;
 }
 
+void ABRAIController::UpdateControlRotation(float DeltaTime, bool bUpdatePawn)
+{
+	APawn* const MyPawn = GetPawn();
+	if (MyPawn && bUpdatePawn)
+	{
+		MyPawn->FaceRotation(GetControlRotation(), DeltaTime);
+	}
+}
+
 void ABRAIController::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);

@@ -50,6 +50,7 @@ ABRPickup::ABRPickup()
 	bReplicates = true;
 	SetReplicatingMovement(false);
 	SetCanBeDamaged(false);
+	NetCullDistanceSquared = FMath::Square(30000.f);
 
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeFinder(BRAssets::CubePath);
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> SphereFinder(BRAssets::SpherePath);

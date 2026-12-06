@@ -217,7 +217,7 @@ void ABRZone::ApplyZoneDamage()
 	for (TActorIterator<ABRCharacter> It(GetWorld()); It; ++It)
 	{
 		ABRCharacter* Character = *It;
-		if (!Character->IsDead() && !Character->IsSkydiving() && !IsInsideCurrent(Character->GetActorLocation()))
+		if (!Character->IsDead() && !IsInsideCurrent(Character->GetActorLocation()))
 		{
 			Victims.Add(Character);
 		}

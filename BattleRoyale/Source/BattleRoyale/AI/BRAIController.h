@@ -26,6 +26,8 @@ public:
 protected:
 	virtual void OnPossess(APawn* InPawn) override;
 	virtual void OnUnPossess() override;
+	/** The engine version zeroes pitch unless focusing a pawn; we set the rotation ourselves. */
+	virtual void UpdateControlRotation(float DeltaTime, bool bUpdatePawn = true) override;
 
 	ABRCharacter* GetBRCharacter() const;
 
