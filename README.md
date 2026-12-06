@@ -35,3 +35,8 @@ ImageToPAA.
     python3 tools/mkpaa.py <rendered 3:2 png> AFRetextures/flags/data/flag_af_cummins_co.paa 1024
     python3 tools/mkpbo.py AFRetextures AFRetextures @AFRetextures/addons/AFRetextures.pbo
     python3 tools/mkpreview.py AFRetextures/flags/data/flag_af_cummins_co.png preview
+
+## Battle Royale prototype
+
+`BattleRoyale/` is a separate, self-contained Unreal Engine 5 C++ project (an FPS battle royale
+prototype) that is unrelated to the DayZ mod. See `BattleRoyale/README.md`.
